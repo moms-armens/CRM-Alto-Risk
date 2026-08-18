@@ -3,11 +3,34 @@
 Application web de suivi commercial (CRM) pour le secteur Sud-Est — **Morgan Armenier**.
 Responsive : utilisable indifféremment sur PC, tablette et mobile.
 
-## Utilisation
+## Comment ouvrir l'application
 
-Aucune installation, aucun serveur, aucune dépendance : ouvrez `index.html` dans un
-navigateur (Chrome, Edge, Firefox, Safari). Sur mobile, ajoutez la page à l'écran
-d'accueil pour la lancer comme une application.
+### Le plus simple : le fichier unique (recommandé)
+
+Téléchargez **`Suivi-Commercial-Alto-Risk.html`** et double-cliquez dessus. Ce
+fichier contient l'application entière (page, styles et code réunis) : il
+fonctionne seul, sans installation, sans connexion internet et sans autre fichier
+à côté de lui.
+
+Depuis GitHub, sur la page du fichier, utilisez le bouton de téléchargement
+(icône de flèche vers le bas, ou clic droit → « Enregistrer la cible du lien
+sous… » sur le lien *Raw*). Rangez ensuite le fichier dans un dossier stable —
+par exemple `Documents\Alto Risk` — car les données sont liées à son emplacement.
+
+### Ouvrir le code source
+
+`index.html` ne fonctionne **que** s'il reste accompagné des dossiers `css/` et
+`js/`. Téléchargé seul, il affiche une page vide. Récupérez donc le dossier
+complet (**Code → Download ZIP** sur GitHub), décompressez l'archive, puis
+double-cliquez sur `index.html`.
+
+### Régénérer le fichier unique
+
+Après toute modification du code source, reconstruisez le fichier unique :
+
+```
+node outils/construire-fichier-unique.js
+```
 
 ## Fonctionnalités de cette première version
 
@@ -63,6 +86,10 @@ l'autre sur l'appareil utilisé. Elles ne sont ni envoyées ni partagées.
 Utilisez **Exporter une sauvegarde** régulièrement, et **Importer** pour restaurer
 un fichier ou transférer les données vers un autre appareil.
 
+Si un navigateur refuse l'enregistrement local (navigation privée, page ouverte
+dans un cadre restreint), un bandeau rouge le signale en haut de l'écran :
+l'application reste utilisable, mais les fiches ne survivront pas à la fermeture.
+
 ## Charte graphique
 
 Bleu profond `#0033A0`, rouge `#FF0000`, noir et blanc. L'orange `#FF8A00` est
@@ -71,11 +98,13 @@ réservé à la signalisation des échéances du jour sur le tableau de bord.
 ## Structure du projet
 
 ```
+Suivi-Commercial-Alto-Risk.html   version autonome, générée, à double-cliquer
 index.html        structure de la page, navigation et modales
 css/styles.css    charte graphique et mise en page responsive
 js/data.js        référentiels : statuts, typologies, régions et départements
 js/store.js       persistance localStorage et opérations sur les données
 js/app.js         rendu des vues, routage et interactions
+outils/           script de génération du fichier autonome
 ```
 
 ## Pistes pour les versions suivantes

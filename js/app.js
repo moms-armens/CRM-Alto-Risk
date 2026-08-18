@@ -904,11 +904,35 @@
   });
 
   function exporterSauvegarde() {
-    var blob = new Blob([Store.exportJSON()], { type: 'application/json' });
+    var nom = 'alto-risk-crm-' + aujourdhuiISO() + '.json';
+    var contenu = Store.exportJSON();
+
+    /* Sur la page publiée en ligne, l'enregistrement d'un fichier passe
+       obligatoirement par le visualiseur ; en local, le téléchargement
+       direct du navigateur fait l'affaire. */
+    if (global.claude && typeof global.claude.use === 'function') {
+      global.claude.use('downloads').then(function (downloads) {
+        if (!downloads) { telechargementDirect(nom, contenu); return; }
+        return downloads.save({ filename: nom, data: contenu }).then(
+          function () { toast('Sauvegarde enregistrée.'); },
+          function (err) {
+            if (err && err.code === 'declined') return;
+            toast('Enregistrement refusé par le navigateur.');
+          }
+        );
+      }, function () { telechargementDirect(nom, contenu); });
+      return;
+    }
+
+    telechargementDirect(nom, contenu);
+  }
+
+  function telechargementDirect(nom, contenu) {
+    var blob = new Blob([contenu], { type: 'application/json' });
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
     a.href = url;
-    a.download = 'alto-risk-crm-' + aujourdhuiISO() + '.json';
+    a.download = nom;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -1010,9 +1034,13 @@
   global.addEventListener('hashchange', route);
 
   if (!Store.persistanceDisponible()) {
-    global.setTimeout(function () {
-      toast('Stockage local indisponible : les données ne seront pas conservées.');
-    }, 600);
+    var bandeau = document.createElement('p');
+    bandeau.className = 'bandeau-alerte';
+    bandeau.innerHTML = '<strong>Sauvegarde indisponible sur cette page.</strong> ' +
+      'Ce navigateur n’autorise pas l’enregistrement local ici : les fiches saisies ' +
+      'seront perdues à la fermeture. Pour un usage réel, utilisez le fichier ' +
+      '« Suivi-Commercial-Alto-Risk.html » téléchargé sur votre ordinateur.';
+    document.body.insertBefore(bandeau, document.body.firstChild);
   }
 
   if (!global.location.hash) global.location.hash = '#/accueil';

@@ -547,6 +547,18 @@ a { color: var(--bleu); }
 .confirmation strong { color: var(--noir); }
 .confirmation__boutons { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem; }
 
+/* -------------------------- Bandeau d'alerte --------------------------- */
+
+.bandeau-alerte {
+  margin: 0;
+  padding: .7rem 1rem;
+  background: var(--rouge);
+  color: var(--blanc);
+  font-size: .85rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
 /* -------------------------------- Toast -------------------------------- */
 
 .toast {

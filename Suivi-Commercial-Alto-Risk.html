@@ -1,0 +1,2252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0033A0">
+  <meta name="description" content="Suivi commercial Alto Risk — répertoire clients et prospects, historique des actions et tableau de bord des relances.">
+  <title>Suivi Commercial Alto Risk</title>
+  <!-- Version autonome en un seul fichier — générée par outils/construire-fichier-unique.js -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230033A0'/%3E%3Cpath d='M16 6l8 20h-4.4l-1.4-3.8h-4.4L12.4 26H8L16 6zm0 7.6l-1.4 4h2.8l-1.4-4z' fill='%23fff'/%3E%3C/svg%3E">
+  <style>
+/* =========================================================================
+   Suivi Commercial Alto Risk — feuille de styles
+   Charte : bleu profond #0033A0, rouge #FF0000, noir et blanc.
+   ========================================================================= */
+
+:root {
+  --bleu: #0033A0;
+  --bleu-fonce: #002273;
+  --bleu-clair: #E7EDF9;
+  --bleu-clair-2: #CFDCF3;
+  --rouge: #FF0000;
+  --rouge-fonce: #CC0000;
+  --rouge-clair: #FFE8E8;
+  --orange: #FF8A00;
+  --orange-clair: #FFF2E0;
+  --noir: #101114;
+  --gris-900: #24262E;
+  --gris-600: #5C6070;
+  --gris-400: #9AA0B0;
+  --gris-200: #E3E6EE;
+  --gris-100: #F1F3F8;
+  --fond: #F5F7FB;
+  --blanc: #FFFFFF;
+
+  --rayon: 14px;
+  --rayon-sm: 9px;
+  --ombre: 0 1px 2px rgba(16, 17, 20, .05), 0 8px 24px rgba(16, 17, 20, .06);
+  --ombre-forte: 0 12px 40px rgba(16, 17, 20, .18);
+  --transition: 140ms ease;
+  --largeur: 1180px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--noir);
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { margin: 0; line-height: 1.25; font-weight: 700; }
+p { margin: 0 0 .6rem; }
+a { color: var(--bleu); }
+
+/* ------------------------------ En-tête -------------------------------- */
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--bleu);
+  color: var(--blanc);
+  box-shadow: 0 2px 12px rgba(0, 51, 160, .25);
+}
+
+.app-header__inner {
+  max-width: var(--largeur);
+  margin: 0 auto;
+  padding: .7rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand { display: flex; align-items: center; gap: .7rem; min-width: 0; }
+
+.brand__mark {
+  flex: none;
+  width: 38px; height: 38px;
+  display: grid; place-items: center;
+  border-radius: 10px;
+  background: var(--blanc);
+  color: var(--bleu);
+  font-weight: 800;
+  font-size: 1.25rem;
+  border-bottom: 4px solid var(--rouge);
+}
+
+.brand__text { display: flex; flex-direction: column; min-width: 0; }
+.brand__title { font-weight: 700; font-size: 1.05rem; letter-spacing: .2px; }
+.brand__subtitle { font-size: .8rem; color: rgba(255, 255, 255, .78); }
+
+.nav { display: flex; align-items: center; gap: .25rem; }
+
+.nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .5rem .8rem;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, .85);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: .9rem;
+  transition: background var(--transition), color var(--transition);
+}
+.nav__link svg { width: 18px; height: 18px; fill: currentColor; }
+.nav__link:hover { background: rgba(255, 255, 255, .14); color: var(--blanc); }
+.nav__link.is-active { background: var(--blanc); color: var(--bleu); }
+.nav__cta { margin-left: .5rem; }
+
+/* ------------------------------ Contenu -------------------------------- */
+
+.app-main {
+  max-width: var(--largeur);
+  margin: 0 auto;
+  padding: 1.4rem 1rem 2rem;
+}
+
+.page-titre {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.1rem;
+}
+.page-titre h1 { font-size: 1.5rem; }
+.page-titre .sous-titre { color: var(--gris-600); font-size: .92rem; margin-top: .15rem; }
+
+/* ------------------------------ Boutons -------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  padding: .55rem .95rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--gris-100);
+  color: var(--gris-900);
+  font: inherit;
+  font-weight: 600;
+  font-size: .88rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: none; }
+.btn:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid rgba(0, 51, 160, .35);
+  outline-offset: 2px;
+}
+
+.btn--primary { background: var(--bleu); color: var(--blanc); }
+.btn--primary:hover { background: var(--bleu-fonce); }
+.btn--danger { background: var(--rouge); color: var(--blanc); }
+.btn--danger:hover { background: var(--rouge-fonce); }
+.btn--outline { background: var(--blanc); border-color: var(--gris-200); color: var(--gris-900); }
+.btn--outline:hover { border-color: var(--bleu); color: var(--bleu); }
+.btn--ghost { background: transparent; color: var(--gris-600); }
+.btn--ghost:hover { color: var(--bleu); background: var(--gris-100); }
+.btn--sm { padding: .35rem .7rem; font-size: .8rem; }
+.btn--bloc { width: 100%; }
+
+.nav__cta { background: var(--rouge); color: var(--blanc); }
+.nav__cta:hover { background: var(--rouge-fonce); }
+
+/* ------------------------------ Cartes --------------------------------- */
+
+.carte {
+  background: var(--blanc);
+  border: 1px solid var(--gris-200);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+}
+
+/* -------------------------------- KPI ---------------------------------- */
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: .8rem;
+  margin-bottom: 1.4rem;
+}
+
+.kpi {
+  background: var(--blanc);
+  border: 1px solid var(--gris-200);
+  border-left: 4px solid var(--bleu);
+  border-radius: var(--rayon-sm);
+  padding: .8rem .95rem;
+  box-shadow: var(--ombre);
+}
+.kpi__valeur { font-size: 1.7rem; font-weight: 800; line-height: 1.1; }
+.kpi__label { font-size: .78rem; color: var(--gris-600); text-transform: uppercase; letter-spacing: .5px; font-weight: 600; }
+.kpi--retard { border-left-color: var(--rouge); }
+.kpi--retard .kpi__valeur { color: var(--rouge); }
+.kpi--jour { border-left-color: var(--orange); }
+.kpi--jour .kpi__valeur { color: var(--orange); }
+
+/* ---------------------------- Tableau de bord -------------------------- */
+
+.colonnes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.colonne {
+  background: var(--blanc);
+  border: 1px solid var(--gris-200);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  overflow: hidden;
+}
+
+.colonne__head {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .8rem 1rem;
+  border-bottom: 1px solid var(--gris-200);
+  border-top: 4px solid var(--gris-400);
+}
+.colonne__titre { font-size: .98rem; }
+.colonne__compteur {
+  margin-left: auto;
+  min-width: 26px;
+  padding: .1rem .5rem;
+  border-radius: 999px;
+  background: var(--gris-100);
+  color: var(--gris-600);
+  font-size: .8rem;
+  font-weight: 700;
+  text-align: center;
+}
+.colonne__corps { padding: .6rem; display: flex; flex-direction: column; gap: .55rem; }
+
+.colonne--retard .colonne__head { border-top-color: var(--rouge); background: var(--rouge-clair); }
+.colonne--retard .colonne__compteur { background: var(--rouge); color: var(--blanc); }
+.colonne--jour .colonne__head { border-top-color: var(--orange); background: var(--orange-clair); }
+.colonne--jour .colonne__compteur { background: var(--orange); color: var(--blanc); }
+.colonne--semaine .colonne__head { border-top-color: var(--bleu); background: var(--bleu-clair); }
+.colonne--semaine .colonne__compteur { background: var(--bleu); color: var(--blanc); }
+
+/* Élément d'action du tableau de bord */
+.action {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: .65rem .75rem;
+  border: 1px solid var(--gris-200);
+  border-left: 4px solid var(--gris-400);
+  border-radius: var(--rayon-sm);
+  background: var(--blanc);
+  color: inherit;
+  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+.action:hover { box-shadow: var(--ombre); transform: translateY(-1px); }
+.action__haut { display: flex; align-items: baseline; gap: .5rem; }
+.action__societe { font-weight: 700; font-size: .95rem; }
+.action__date { margin-left: auto; font-size: .78rem; font-weight: 700; white-space: nowrap; }
+.action__libelle { display: block; font-size: .88rem; color: var(--gris-900); margin-top: .2rem; word-break: break-word; }
+.action__meta { display: block; font-size: .78rem; color: var(--gris-600); margin-top: .25rem; }
+
+.colonne--retard .action { border-left-color: var(--rouge); }
+.colonne--retard .action__date { color: var(--rouge); }
+.colonne--jour .action { border-left-color: var(--orange); }
+.colonne--jour .action__date { color: #B25F00; }
+.colonne--semaine .action { border-left-color: var(--bleu); }
+.colonne--semaine .action__date { color: var(--bleu); }
+
+.vide {
+  padding: 1.1rem .8rem;
+  text-align: center;
+  color: var(--gris-400);
+  font-size: .87rem;
+}
+
+.info-plus-tard {
+  margin-top: 1rem;
+  padding: .7rem .9rem;
+  border-radius: var(--rayon-sm);
+  background: var(--blanc);
+  border: 1px dashed var(--gris-200);
+  color: var(--gris-600);
+  font-size: .87rem;
+}
+.sans-action { color: var(--rouge); font-weight: 600; }
+
+/* ------------------------------ Filtres -------------------------------- */
+
+.filtres {
+  background: var(--blanc);
+  border: 1px solid var(--gris-200);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  padding: .9rem;
+  margin-bottom: 1rem;
+  display: grid;
+  gap: .7rem;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  align-items: end;
+}
+.filtres__recherche { grid-column: 1 / -1; }
+
+.champ { display: flex; flex-direction: column; gap: .25rem; min-width: 0; }
+.champ__label {
+  font-size: .74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: var(--gris-600);
+}
+.champ input, .champ select, .champ textarea {
+  width: 100%;
+  padding: .5rem .65rem;
+  border: 1px solid var(--gris-200);
+  border-radius: var(--rayon-sm);
+  background: var(--blanc);
+  color: var(--noir);
+  font: inherit;
+  font-size: .9rem;
+}
+.champ textarea { resize: vertical; min-height: 72px; }
+.champ input:focus, .champ select:focus, .champ textarea:focus { border-color: var(--bleu); }
+.champ--large { grid-column: 1 / -1; }
+.champ__aide { font-size: .76rem; color: var(--gris-400); }
+
+.filtres__pied {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--gris-100);
+  padding-top: .7rem;
+}
+.filtres__resultat { font-size: .85rem; color: var(--gris-600); font-weight: 600; }
+.filtres__pied .btn { margin-left: auto; }
+
+/* ---------------------------- Liste de fiches -------------------------- */
+
+.liste { display: grid; gap: .7rem; }
+
+.fiche-ligne {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .6rem 1rem;
+  align-items: center;
+  padding: .85rem 1rem;
+  background: var(--blanc);
+  border: 1px solid var(--gris-200);
+  border-left: 4px solid var(--bleu);
+  border-radius: var(--rayon-sm);
+  box-shadow: var(--ombre);
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+  width: 100%;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.fiche-ligne:hover { transform: translateY(-1px); box-shadow: var(--ombre-forte); }
+.fiche-ligne--prospect { border-left-color: var(--gris-400); }
+.fiche-ligne__nom { display: block; font-weight: 700; font-size: 1rem; }
+.fiche-ligne__meta { display: block; color: var(--gris-600); font-size: .84rem; margin-top: .2rem; }
+.fiche-ligne__badges { display: flex; gap: .35rem; flex-wrap: wrap; margin-top: .4rem; }
+.fiche-ligne__droite { text-align: right; font-size: .82rem; }
+
+/* ------------------------------- Badges -------------------------------- */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .12rem .55rem;
+  border-radius: 999px;
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .2px;
+  background: var(--gris-100);
+  color: var(--gris-600);
+  white-space: nowrap;
+}
+.badge--client { background: var(--bleu); color: var(--blanc); }
+.badge--prospect { background: var(--gris-100); color: var(--gris-900); border: 1px solid var(--gris-200); }
+.badge--typologie { background: var(--bleu-clair); color: var(--bleu-fonce); }
+.badge--geo { background: var(--gris-100); color: var(--gris-600); }
+.badge--retard { background: var(--rouge); color: var(--blanc); }
+.badge--jour { background: var(--orange); color: var(--blanc); }
+.badge--semaine { background: var(--bleu-clair); color: var(--bleu-fonce); }
+.badge--plus_tard { background: var(--gris-100); color: var(--gris-600); }
+.badge--aucune { background: var(--blanc); color: var(--rouge); border: 1px dashed var(--rouge); }
+
+/* ----------------------------- Fiche détail ---------------------------- */
+
+.retour {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  background: none;
+  border: 0;
+  padding: 0 0 .7rem;
+  color: var(--gris-600);
+  font: inherit;
+  font-weight: 600;
+  font-size: .88rem;
+  cursor: pointer;
+}
+.retour:hover { color: var(--bleu); }
+
+.fiche-entete {
+  background: var(--blanc);
+  border: 1px solid var(--gris-200);
+  border-top: 4px solid var(--bleu);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  padding: 1.1rem;
+  margin-bottom: 1rem;
+}
+.fiche-entete h1 { font-size: 1.45rem; word-break: break-word; }
+.fiche-entete__badges { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .55rem; }
+.fiche-entete__actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .95rem; }
+
+.grille-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.bloc { background: var(--blanc); border: 1px solid var(--gris-200); border-radius: var(--rayon); box-shadow: var(--ombre); overflow: hidden; }
+.bloc__head {
+  display: flex; align-items: center; gap: .6rem; flex-wrap: wrap;
+  padding: .8rem 1rem; border-bottom: 1px solid var(--gris-200);
+}
+.bloc__head h2 { font-size: 1rem; }
+.bloc__head .btn { margin-left: auto; }
+.bloc__corps { padding: 1rem; }
+
+.def { display: grid; grid-template-columns: minmax(105px, auto) 1fr; gap: .45rem .9rem; margin: 0; font-size: .9rem; }
+.def dt { color: var(--gris-600); font-weight: 600; }
+.def dd { margin: 0; word-break: break-word; }
+
+.prochaine {
+  border-left: 4px solid var(--bleu);
+  border-radius: var(--rayon-sm);
+  background: var(--bleu-clair);
+  padding: .8rem .9rem;
+}
+.prochaine--retard { border-left-color: var(--rouge); background: var(--rouge-clair); }
+.prochaine--jour { border-left-color: var(--orange); background: var(--orange-clair); }
+.prochaine--plus_tard { border-left-color: var(--gris-400); background: var(--gris-100); }
+.prochaine--aucune { border-left-color: var(--gris-400); background: var(--gris-100); }
+.prochaine__date { font-weight: 800; font-size: 1.02rem; }
+.prochaine__libelle { margin-top: .2rem; }
+.prochaine__boutons { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .8rem; }
+
+/* ------------------------------ Historique ----------------------------- */
+
+.timeline { list-style: none; margin: 0; padding: 0 0 0 1.15rem; position: relative; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 4px; top: 6px; bottom: 6px;
+  width: 2px;
+  background: var(--gris-200);
+}
+.timeline__item { position: relative; padding: 0 0 1rem 0; }
+.timeline__item:last-child { padding-bottom: 0; }
+.timeline__item::before {
+  content: '';
+  position: absolute;
+  left: -1.15rem; top: 6px;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--bleu);
+  box-shadow: 0 0 0 3px var(--blanc);
+}
+.timeline__haut { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.timeline__date { font-weight: 700; font-size: .86rem; }
+.timeline__commentaire { font-size: .9rem; margin-top: .2rem; white-space: pre-wrap; word-break: break-word; }
+.timeline__outils { margin-left: auto; display: flex; gap: .2rem; }
+.lien-outil {
+  background: none; border: 0; padding: .1rem .3rem; cursor: pointer;
+  color: var(--gris-400); font: inherit; font-size: .78rem; font-weight: 600;
+}
+.lien-outil:hover { color: var(--bleu); text-decoration: underline; }
+.lien-outil--danger:hover { color: var(--rouge); }
+
+/* -------------------------------- Modale ------------------------------- */
+
+.modal { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.modal[hidden] { display: none; }
+.modal__overlay { position: absolute; inset: 0; background: rgba(16, 17, 20, .55); }
+.modal__dialog {
+  position: relative;
+  width: min(620px, 100%);
+  max-height: min(88vh, 900px);
+  display: flex;
+  flex-direction: column;
+  background: var(--blanc);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre-forte);
+  overflow: hidden;
+  animation: apparition 160ms ease;
+}
+@keyframes apparition { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) {
+  .modal__dialog { animation: none; }
+  .btn:hover, .fiche-ligne:hover, .action:hover { transform: none; }
+}
+.modal__head {
+  display: flex; align-items: center; gap: 1rem;
+  padding: .9rem 1rem;
+  background: var(--bleu); color: var(--blanc);
+}
+.modal__titre { font-size: 1.05rem; }
+.modal__fermer {
+  margin-left: auto; background: none; border: 0; color: var(--blanc);
+  font-size: 1.6rem; line-height: 1; cursor: pointer; padding: 0 .2rem;
+}
+.modal__body { padding: 1rem; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+
+.formulaire { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.formulaire__section {
+  grid-column: 1 / -1;
+  margin-top: .3rem;
+  font-size: .76rem; font-weight: 800; text-transform: uppercase; letter-spacing: .6px;
+  color: var(--bleu);
+  border-bottom: 1px solid var(--gris-200);
+  padding-bottom: .3rem;
+}
+.formulaire__pied { grid-column: 1 / -1; display: flex; gap: .6rem; justify-content: flex-end; flex-wrap: wrap; margin-top: .4rem; }
+.formulaire__erreur { grid-column: 1 / -1; color: var(--rouge); font-size: .85rem; font-weight: 600; }
+.formulaire__erreur:empty { display: none; }
+
+.confirmation { text-align: center; }
+.confirmation p { color: var(--gris-600); }
+.confirmation strong { color: var(--noir); }
+.confirmation__boutons { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem; }
+
+/* -------------------------- Bandeau d'alerte --------------------------- */
+
+.bandeau-alerte {
+  margin: 0;
+  padding: .7rem 1rem;
+  background: var(--rouge);
+  color: var(--blanc);
+  font-size: .85rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+/* -------------------------------- Toast -------------------------------- */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.2rem;
+  transform: translateX(-50%);
+  z-index: 80;
+  background: var(--noir);
+  color: var(--blanc);
+  padding: .6rem 1.1rem;
+  border-radius: 999px;
+  box-shadow: var(--ombre-forte);
+  font-size: .88rem;
+  font-weight: 600;
+  max-width: calc(100% - 2rem);
+  text-align: center;
+}
+.toast[hidden] { display: none; }
+
+/* -------------------------------- Pied --------------------------------- */
+
+.app-footer {
+  max-width: var(--largeur);
+  margin: 0 auto;
+  padding: 1rem;
+  display: flex; align-items: center; justify-content: space-between; gap: .6rem; flex-wrap: wrap;
+  color: var(--gris-400);
+  font-size: .8rem;
+}
+.app-footer__actions { display: flex; gap: .3rem; flex-wrap: wrap; }
+
+/* ------------------------------ État vide ------------------------------ */
+
+.etat-vide {
+  background: var(--blanc);
+  border: 1px dashed var(--gris-200);
+  border-radius: var(--rayon);
+  padding: 2.2rem 1.2rem;
+  text-align: center;
+}
+.etat-vide h2 { font-size: 1.15rem; margin-bottom: .4rem; }
+.etat-vide p { color: var(--gris-600); max-width: 46ch; margin-inline: auto; }
+.etat-vide__boutons { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem; }
+
+/* ---------------------------- Barre mobile ----------------------------- */
+
+.tabbar { display: none; }
+
+/* ------------------------------ Responsive ----------------------------- */
+
+@media (max-width: 900px) {
+  .grille-detail { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+  body { font-size: 15px; }
+  .app-header__inner { padding: .6rem .8rem; }
+  .brand__title { font-size: .98rem; }
+  .brand__subtitle { font-size: .74rem; }
+  .nav { display: none; }
+  .app-main { padding: 1rem .8rem calc(5.5rem + env(safe-area-inset-bottom)); }
+  .app-footer { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); justify-content: center; text-align: center; }
+  .formulaire { grid-template-columns: 1fr; }
+  .fiche-ligne { grid-template-columns: 1fr; }
+  .fiche-ligne__droite { text-align: left; }
+  .modal { padding: 0; align-items: flex-end; }
+  .modal__dialog { width: 100%; max-height: 92vh; border-radius: var(--rayon) var(--rayon) 0 0; }
+  .modal__body { padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
+  .formulaire__pied .btn, .confirmation__boutons .btn { flex: 1 1 140px; }
+  .page-titre h1 { font-size: 1.3rem; }
+
+  .tabbar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: .5rem;
+    padding: .35rem .5rem calc(.35rem + env(safe-area-inset-bottom));
+    background: var(--blanc);
+    border-top: 1px solid var(--gris-200);
+    box-shadow: 0 -4px 16px rgba(16, 17, 20, .07);
+  }
+  .tabbar__link {
+    flex: 1;
+    display: flex; flex-direction: column; align-items: center; gap: .1rem;
+    padding: .35rem 0;
+    color: var(--gris-600);
+    text-decoration: none;
+    font-size: .72rem;
+    font-weight: 700;
+  }
+  .tabbar__link svg { width: 22px; height: 22px; fill: currentColor; }
+  .tabbar__link.is-active { color: var(--bleu); }
+  .tabbar__fab {
+    flex: none;
+    width: 52px; height: 52px;
+    margin-top: -22px;
+    border: 4px solid var(--blanc);
+    border-radius: 50%;
+    background: var(--rouge);
+    color: var(--blanc);
+    font-size: 1.7rem;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(255, 0, 0, .35);
+  }
+}
+
+@media print {
+  .app-header, .app-footer, .tabbar, .modal, .filtres, .btn, .retour { display: none !important; }
+  body { background: var(--blanc); }
+  .carte, .bloc, .colonne, .fiche-entete { box-shadow: none; }
+}
+
+</style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="app-header__inner">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">A</span>
+        <span class="brand__text">
+          <span class="brand__title">Suivi Commercial Alto Risk</span>
+          <span class="brand__subtitle">Morgan Armenier — Sud-Est</span>
+        </span>
+      </div>
+      <nav class="nav" aria-label="Navigation principale">
+        <a class="nav__link" href="#/accueil" data-nav="accueil">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a2 2 0 0 1-2 2h-4v-6H10v6H6a2 2 0 0 1-2-2z"/></svg>
+          <span>Accueil</span>
+        </a>
+        <a class="nav__link" href="#/repertoire" data-nav="repertoire">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h4v4H4zm6 .5h10v3H10zM4 11h4v4H4zm6 .5h10v3H10zM4 17h4v4H4zm6 .5h10v3H10z"/></svg>
+          <span>Répertoire</span>
+        </a>
+        <button class="btn btn--primary nav__cta" type="button" data-action="nouvelle-fiche">
+          <span aria-hidden="true">+</span> Nouvelle fiche
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main" id="vue"></main>
+
+  <footer class="app-footer">
+    <span>Alto Risk — données enregistrées localement sur cet appareil.</span>
+    <span class="app-footer__actions">
+      <button class="btn btn--ghost btn--sm" type="button" data-action="exporter">Exporter une sauvegarde</button>
+      <button class="btn btn--ghost btn--sm" type="button" data-action="importer">Importer</button>
+      <input type="file" id="import-file" accept="application/json,.json" hidden>
+    </span>
+  </footer>
+
+  <!-- Barre de navigation mobile -->
+  <nav class="tabbar" aria-label="Navigation mobile">
+    <a class="tabbar__link" href="#/accueil" data-nav="accueil">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a2 2 0 0 1-2 2h-4v-6H10v6H6a2 2 0 0 1-2-2z"/></svg>
+      <span>Accueil</span>
+    </a>
+    <button class="tabbar__fab" type="button" data-action="nouvelle-fiche" aria-label="Nouvelle fiche">+</button>
+    <a class="tabbar__link" href="#/repertoire" data-nav="repertoire">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h4v4H4zm6 .5h10v3H10zM4 11h4v4H4zm6 .5h10v3H10zM4 17h4v4H4zm6 .5h10v3H10z"/></svg>
+      <span>Répertoire</span>
+    </a>
+  </nav>
+
+  <!-- Fenêtre modale générique -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__overlay" data-close-modal></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-titre">
+      <div class="modal__head">
+        <h2 class="modal__titre" id="modal-titre"></h2>
+        <button class="modal__fermer" type="button" data-close-modal aria-label="Fermer">&times;</button>
+      </div>
+      <div class="modal__body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+/* =========================================================================
+   Référentiels de l'application — Suivi Commercial Alto Risk
+   ========================================================================= */
+(function (global) {
+  'use strict';
+
+  var STATUTS = [
+    { id: 'prospect', label: 'Prospect' },
+    { id: 'client', label: 'Client' }
+  ];
+
+  var TYPOLOGIES = [
+    { id: 'securite_privee', label: 'Sécurité privée' },
+    { id: 'sdis', label: 'SDIS' },
+    { id: 'revendeur', label: 'Revendeur' },
+    { id: 'administration_chu', label: 'Administration / CHU' },
+    { id: 'autre', label: 'Autre' }
+  ];
+
+  var TYPES_ACTION = [
+    { id: 'rdv', label: 'RDV' },
+    { id: 'relance', label: 'Relance' },
+    { id: 'devis', label: 'Devis' },
+    { id: 'appel', label: 'Appel' },
+    { id: 'email', label: 'E-mail' },
+    { id: 'visite', label: 'Visite / démo' },
+    { id: 'commande', label: 'Commande' },
+    { id: 'autre', label: 'Autre' }
+  ];
+
+  /* Régions françaises et leurs départements (code + nom).
+     Les régions du Sud-Est sont placées en tête pour le secteur suivi. */
+  var REGIONS = [
+    {
+      id: 'paca',
+      label: "Provence-Alpes-Côte d'Azur",
+      departements: [
+        ['04', 'Alpes-de-Haute-Provence'], ['05', 'Hautes-Alpes'],
+        ['06', 'Alpes-Maritimes'], ['13', 'Bouches-du-Rhône'],
+        ['83', 'Var'], ['84', 'Vaucluse']
+      ]
+    },
+    {
+      id: 'ara',
+      label: 'Auvergne-Rhône-Alpes',
+      departements: [
+        ['01', 'Ain'], ['03', 'Allier'], ['07', 'Ardèche'], ['15', 'Cantal'],
+        ['26', 'Drôme'], ['38', 'Isère'], ['42', 'Loire'], ['43', 'Haute-Loire'],
+        ['63', 'Puy-de-Dôme'], ['69', 'Rhône'], ['73', 'Savoie'], ['74', 'Haute-Savoie']
+      ]
+    },
+    {
+      id: 'occitanie',
+      label: 'Occitanie',
+      departements: [
+        ['09', 'Ariège'], ['11', 'Aude'], ['12', 'Aveyron'], ['30', 'Gard'],
+        ['31', 'Haute-Garonne'], ['32', 'Gers'], ['34', 'Hérault'], ['46', 'Lot'],
+        ['48', 'Lozère'], ['65', 'Hautes-Pyrénées'], ['66', 'Pyrénées-Orientales'],
+        ['81', 'Tarn'], ['82', 'Tarn-et-Garonne']
+      ]
+    },
+    {
+      id: 'corse',
+      label: 'Corse',
+      departements: [['2A', 'Corse-du-Sud'], ['2B', 'Haute-Corse']]
+    },
+    {
+      id: 'bfc',
+      label: 'Bourgogne-Franche-Comté',
+      departements: [
+        ['21', "Côte-d'Or"], ['25', 'Doubs'], ['39', 'Jura'], ['58', 'Nièvre'],
+        ['70', 'Haute-Saône'], ['71', 'Saône-et-Loire'], ['89', 'Yonne'],
+        ['90', 'Territoire de Belfort']
+      ]
+    },
+    {
+      id: 'bretagne',
+      label: 'Bretagne',
+      departements: [
+        ['22', "Côtes-d'Armor"], ['29', 'Finistère'], ['35', 'Ille-et-Vilaine'],
+        ['56', 'Morbihan']
+      ]
+    },
+    {
+      id: 'cvl',
+      label: 'Centre-Val de Loire',
+      departements: [
+        ['18', 'Cher'], ['28', 'Eure-et-Loir'], ['36', 'Indre'],
+        ['37', 'Indre-et-Loire'], ['41', 'Loir-et-Cher'], ['45', 'Loiret']
+      ]
+    },
+    {
+      id: 'grand_est',
+      label: 'Grand Est',
+      departements: [
+        ['08', 'Ardennes'], ['10', 'Aube'], ['51', 'Marne'], ['52', 'Haute-Marne'],
+        ['54', 'Meurthe-et-Moselle'], ['55', 'Meuse'], ['57', 'Moselle'],
+        ['67', 'Bas-Rhin'], ['68', 'Haut-Rhin'], ['88', 'Vosges']
+      ]
+    },
+    {
+      id: 'hdf',
+      label: 'Hauts-de-France',
+      departements: [
+        ['02', 'Aisne'], ['59', 'Nord'], ['60', 'Oise'], ['62', 'Pas-de-Calais'],
+        ['80', 'Somme']
+      ]
+    },
+    {
+      id: 'idf',
+      label: 'Île-de-France',
+      departements: [
+        ['75', 'Paris'], ['77', 'Seine-et-Marne'], ['78', 'Yvelines'],
+        ['91', 'Essonne'], ['92', 'Hauts-de-Seine'], ['93', 'Seine-Saint-Denis'],
+        ['94', 'Val-de-Marne'], ['95', "Val-d'Oise"]
+      ]
+    },
+    {
+      id: 'normandie',
+      label: 'Normandie',
+      departements: [
+        ['14', 'Calvados'], ['27', 'Eure'], ['50', 'Manche'], ['61', 'Orne'],
+        ['76', 'Seine-Maritime']
+      ]
+    },
+    {
+      id: 'na',
+      label: 'Nouvelle-Aquitaine',
+      departements: [
+        ['16', 'Charente'], ['17', 'Charente-Maritime'], ['19', 'Corrèze'],
+        ['23', 'Creuse'], ['24', 'Dordogne'], ['33', 'Gironde'], ['40', 'Landes'],
+        ['47', 'Lot-et-Garonne'], ['64', 'Pyrénées-Atlantiques'],
+        ['79', 'Deux-Sèvres'], ['86', 'Vienne'], ['87', 'Haute-Vienne']
+      ]
+    },
+    {
+      id: 'pdl',
+      label: 'Pays de la Loire',
+      departements: [
+        ['44', 'Loire-Atlantique'], ['49', 'Maine-et-Loire'], ['53', 'Mayenne'],
+        ['72', 'Sarthe'], ['85', 'Vendée']
+      ]
+    },
+    {
+      id: 'outremer',
+      label: 'Outre-mer',
+      departements: [
+        ['971', 'Guadeloupe'], ['972', 'Martinique'], ['973', 'Guyane'],
+        ['974', 'La Réunion'], ['976', 'Mayotte']
+      ]
+    }
+  ];
+
+  function labelFrom(list, id) {
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === id) return list[i].label;
+    }
+    return id || '';
+  }
+
+  function regionById(id) {
+    for (var i = 0; i < REGIONS.length; i++) {
+      if (REGIONS[i].id === id) return REGIONS[i];
+    }
+    return null;
+  }
+
+  /* Libellé "06 — Alpes-Maritimes" à partir du code département. */
+  function departementLabel(code) {
+    if (!code) return '';
+    for (var i = 0; i < REGIONS.length; i++) {
+      var deps = REGIONS[i].departements;
+      for (var j = 0; j < deps.length; j++) {
+        if (deps[j][0] === code) return deps[j][0] + ' — ' + deps[j][1];
+      }
+    }
+    return code;
+  }
+
+  /* Tous les départements, triés par code, avec leur région d'appartenance. */
+  function allDepartements() {
+    var out = [];
+    REGIONS.forEach(function (r) {
+      r.departements.forEach(function (d) {
+        out.push({ code: d[0], nom: d[1], region: r.id });
+      });
+    });
+    return out.sort(function (a, b) { return a.code.localeCompare(b.code, 'fr'); });
+  }
+
+  global.Referentiels = {
+    STATUTS: STATUTS,
+    TYPOLOGIES: TYPOLOGIES,
+    TYPES_ACTION: TYPES_ACTION,
+    REGIONS: REGIONS,
+    statutLabel: function (id) { return labelFrom(STATUTS, id); },
+    typologieLabel: function (id) { return labelFrom(TYPOLOGIES, id); },
+    typeActionLabel: function (id) { return labelFrom(TYPES_ACTION, id); },
+    regionLabel: function (id) { return labelFrom(REGIONS, id); },
+    regionById: regionById,
+    departementLabel: departementLabel,
+    allDepartements: allDepartements
+  };
+})(window);
+
+</script>
+  <script>
+/* =========================================================================
+   Couche de persistance — localStorage
+   Toutes les données restent sur le poste de l'utilisateur et survivent
+   à la fermeture du navigateur.
+   ========================================================================= */
+(function (global) {
+  'use strict';
+
+  var STORAGE_KEY = 'alto-risk-crm';
+  var VERSION = 1;
+
+  var db = { version: VERSION, fiches: [] };
+  var listeners = [];
+
+  function uid() {
+    return 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+
+  function nowISO() {
+    return new Date().toISOString();
+  }
+
+  function persistanceDisponible() {
+    try {
+      var k = '__alto_test__';
+      global.localStorage.setItem(k, '1');
+      global.localStorage.removeItem(k);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function load() {
+    try {
+      var raw = global.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      var parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.fiches)) {
+        db = { version: parsed.version || VERSION, fiches: parsed.fiches };
+      }
+    } catch (e) {
+      console.error('Lecture des données impossible, démarrage à vide.', e);
+    }
+  }
+
+  function save() {
+    try {
+      global.localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    } catch (e) {
+      console.error('Sauvegarde impossible.', e);
+      global.alert(
+        "Les données n'ont pas pu être sauvegardées (espace de stockage saturé " +
+        'ou navigation privée). Pensez à exporter une sauvegarde.'
+      );
+    }
+    notify();
+  }
+
+  function notify() {
+    listeners.forEach(function (fn) { fn(); });
+  }
+
+  function onChange(fn) { listeners.push(fn); }
+
+  /* ------------------------------- Fiches ------------------------------- */
+
+  function fiches() {
+    return db.fiches.slice();
+  }
+
+  function getFiche(id) {
+    for (var i = 0; i < db.fiches.length; i++) {
+      if (db.fiches[i].id === id) return db.fiches[i];
+    }
+    return null;
+  }
+
+  function normaliseFiche(data) {
+    return {
+      societe: (data.societe || '').trim(),
+      typologie: data.typologie || 'autre',
+      region: data.region || '',
+      departement: data.departement || '',
+      statut: data.statut || 'prospect',
+      interlocuteur: {
+        nom: (data.interlocuteurNom || '').trim(),
+        fonction: (data.interlocuteurFonction || '').trim(),
+        telephone: (data.interlocuteurTelephone || '').trim(),
+        email: (data.interlocuteurEmail || '').trim()
+      },
+      adresse: (data.adresse || '').trim(),
+      notes: (data.notes || '').trim()
+    };
+  }
+
+  function addFiche(data) {
+    var fiche = normaliseFiche(data);
+    fiche.id = uid();
+    fiche.historique = [];
+    fiche.prochaineAction = null;
+    fiche.createdAt = nowISO();
+    fiche.updatedAt = fiche.createdAt;
+    db.fiches.push(fiche);
+    save();
+    return fiche;
+  }
+
+  function updateFiche(id, data) {
+    var fiche = getFiche(id);
+    if (!fiche) return null;
+    var maj = normaliseFiche(data);
+    Object.keys(maj).forEach(function (k) { fiche[k] = maj[k]; });
+    fiche.updatedAt = nowISO();
+    save();
+    return fiche;
+  }
+
+  function deleteFiche(id) {
+    db.fiches = db.fiches.filter(function (f) { return f.id !== id; });
+    save();
+  }
+
+  /* ------------------------------ Historique ---------------------------- */
+
+  function addAction(ficheId, action) {
+    var fiche = getFiche(ficheId);
+    if (!fiche) return null;
+    var entree = {
+      id: uid(),
+      date: action.date,
+      type: action.type || 'autre',
+      commentaire: (action.commentaire || '').trim(),
+      createdAt: nowISO()
+    };
+    fiche.historique.push(entree);
+    fiche.updatedAt = entree.createdAt;
+    save();
+    return entree;
+  }
+
+  function updateAction(ficheId, actionId, action) {
+    var fiche = getFiche(ficheId);
+    if (!fiche) return null;
+    var entree = null;
+    fiche.historique.forEach(function (a) { if (a.id === actionId) entree = a; });
+    if (!entree) return null;
+    entree.date = action.date;
+    entree.type = action.type || 'autre';
+    entree.commentaire = (action.commentaire || '').trim();
+    fiche.updatedAt = nowISO();
+    save();
+    return entree;
+  }
+
+  function deleteAction(ficheId, actionId) {
+    var fiche = getFiche(ficheId);
+    if (!fiche) return;
+    fiche.historique = fiche.historique.filter(function (a) { return a.id !== actionId; });
+    fiche.updatedAt = nowISO();
+    save();
+  }
+
+  /* --------------------------- Prochaine action ------------------------- */
+
+  function setProchaineAction(ficheId, action) {
+    var fiche = getFiche(ficheId);
+    if (!fiche) return null;
+    fiche.prochaineAction = action
+      ? {
+          date: action.date,
+          type: action.type || 'autre',
+          libelle: (action.libelle || '').trim()
+        }
+      : null;
+    fiche.updatedAt = nowISO();
+    save();
+    return fiche.prochaineAction;
+  }
+
+  /* Bascule la prochaine action dans l'historique (action réalisée). */
+  function cloreProchaineAction(ficheId, commentaire) {
+    var fiche = getFiche(ficheId);
+    if (!fiche || !fiche.prochaineAction) return;
+    var pa = fiche.prochaineAction;
+    addAction(ficheId, {
+      date: pa.date,
+      type: pa.type,
+      commentaire: commentaire && commentaire.trim() ? commentaire.trim() : pa.libelle
+    });
+    setProchaineAction(ficheId, null);
+  }
+
+  /* ------------------------- Sauvegarde / restauration ------------------ */
+
+  function exportJSON() {
+    return JSON.stringify(db, null, 2);
+  }
+
+  function importJSON(texte) {
+    var parsed = JSON.parse(texte);
+    if (!parsed || !Array.isArray(parsed.fiches)) {
+      throw new Error('Fichier de sauvegarde invalide.');
+    }
+    db = { version: parsed.version || VERSION, fiches: parsed.fiches };
+    save();
+  }
+
+  function replaceAll(listeFiches) {
+    db.fiches = listeFiches;
+    save();
+  }
+
+  load();
+
+  global.Store = {
+    onChange: onChange,
+    persistanceDisponible: persistanceDisponible,
+    fiches: fiches,
+    getFiche: getFiche,
+    addFiche: addFiche,
+    updateFiche: updateFiche,
+    deleteFiche: deleteFiche,
+    addAction: addAction,
+    updateAction: updateAction,
+    deleteAction: deleteAction,
+    setProchaineAction: setProchaineAction,
+    cloreProchaineAction: cloreProchaineAction,
+    exportJSON: exportJSON,
+    importJSON: importJSON,
+    replaceAll: replaceAll
+  };
+})(window);
+
+</script>
+  <script>
+/* =========================================================================
+   Suivi Commercial Alto Risk — logique applicative
+   ========================================================================= */
+(function (global) {
+  'use strict';
+
+  var R = global.Referentiels;
+  var Store = global.Store;
+
+  var vue = document.getElementById('vue');
+  var modal = document.getElementById('modal');
+  var modalTitre = document.getElementById('modal-titre');
+  var modalBody = document.getElementById('modal-body');
+  var toastEl = document.getElementById('toast');
+
+  var filtres = { statut: '', typologie: '', region: '', departement: '', recherche: '' };
+  var toastTimer = null;
+
+  /* ======================= Utilitaires génériques ======================= */
+
+  function esc(valeur) {
+    return String(valeur == null ? '' : valeur)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+
+  function isoDepuisDate(d) {
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+
+  function aujourdhuiISO() { return isoDepuisDate(new Date()); }
+
+  /* Dimanche de la semaine en cours (fin de la fenêtre "cette semaine"). */
+  function finDeSemaineISO() {
+    var d = new Date();
+    d.setDate(d.getDate() + ((7 - d.getDay()) % 7));
+    return isoDepuisDate(d);
+  }
+
+  function dateDepuisISO(iso) {
+    var p = String(iso || '').split('-');
+    return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  }
+
+  function formatDate(iso, style) {
+    if (!iso) return '';
+    var d = dateDepuisISO(iso);
+    if (isNaN(d.getTime())) return iso;
+    var opts = style === 'court'
+      ? { day: 'numeric', month: 'short' }
+      : { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' };
+    return d.toLocaleDateString('fr-FR', opts);
+  }
+
+  function joursEcart(iso) {
+    var a = dateDepuisISO(aujourdhuiISO()).getTime();
+    var b = dateDepuisISO(iso).getTime();
+    return Math.round((b - a) / 86400000);
+  }
+
+  /* Catégorie d'échéance : retard | jour | semaine | plus_tard | aucune */
+  function categorie(iso) {
+    if (!iso) return 'aucune';
+    var today = aujourdhuiISO();
+    if (iso < today) return 'retard';
+    if (iso === today) return 'jour';
+    return iso <= finDeSemaineISO() ? 'semaine' : 'plus_tard';
+  }
+
+  var LIBELLE_CATEGORIE = {
+    retard: 'En retard',
+    jour: "Aujourd'hui",
+    semaine: 'Cette semaine',
+    plus_tard: 'Planifiée',
+    aucune: 'Aucune action prévue'
+  };
+
+  function echeanceRelative(iso) {
+    var n = joursEcart(iso);
+    if (n === 0) return "aujourd'hui";
+    if (n === 1) return 'demain';
+    if (n === -1) return "hier";
+    return n < 0 ? 'il y a ' + Math.abs(n) + ' jours' : 'dans ' + n + ' jours';
+  }
+
+  function toast(message) {
+    toastEl.textContent = message;
+    toastEl.hidden = false;
+    global.clearTimeout(toastTimer);
+    toastTimer = global.setTimeout(function () { toastEl.hidden = true; }, 2600);
+  }
+
+  function optionsHTML(items, selection, placeholder) {
+    var html = placeholder ? '<option value="">' + esc(placeholder) + '</option>' : '';
+    items.forEach(function (it) {
+      html += '<option value="' + esc(it.value) + '"' +
+        (it.value === selection ? ' selected' : '') + '>' + esc(it.label) + '</option>';
+    });
+    return html;
+  }
+
+  function optionsReferentiel(liste, selection, placeholder) {
+    return optionsHTML(liste.map(function (i) {
+      return { value: i.id, label: i.label };
+    }), selection, placeholder);
+  }
+
+  function optionsDepartements(regionId, selection, placeholder) {
+    var deps;
+    if (regionId) {
+      var r = R.regionById(regionId);
+      deps = r ? r.departements.map(function (d) {
+        return { code: d[0], nom: d[1] };
+      }) : [];
+    } else {
+      deps = R.allDepartements();
+    }
+    return optionsHTML(deps.map(function (d) {
+      return { value: d.code, label: d.code + ' — ' + d.nom };
+    }), selection, placeholder);
+  }
+
+  /* ============================ Tri / filtres =========================== */
+
+  function trierFiches(liste) {
+    return liste.sort(function (a, b) {
+      return a.societe.localeCompare(b.societe, 'fr', { sensitivity: 'base' });
+    });
+  }
+
+  function fichesFiltrees() {
+    var q = filtres.recherche.trim().toLowerCase();
+    return trierFiches(Store.fiches().filter(function (f) {
+      if (filtres.statut && f.statut !== filtres.statut) return false;
+      if (filtres.typologie && f.typologie !== filtres.typologie) return false;
+      if (filtres.region && f.region !== filtres.region) return false;
+      if (filtres.departement && f.departement !== filtres.departement) return false;
+      if (q) {
+        var cible = [
+          f.societe, f.interlocuteur && f.interlocuteur.nom,
+          f.interlocuteur && f.interlocuteur.email,
+          f.interlocuteur && f.interlocuteur.telephone,
+          f.departement, R.regionLabel(f.region), f.notes
+        ].join(' ').toLowerCase();
+        if (cible.indexOf(q) === -1) return false;
+      }
+      return true;
+    }));
+  }
+
+  function filtreActif() {
+    return !!(filtres.statut || filtres.typologie || filtres.region ||
+      filtres.departement || filtres.recherche.trim());
+  }
+
+  /* ============================== Fragments ============================= */
+
+  function badgesFiche(f) {
+    return '<span class="badge badge--' + esc(f.statut) + '">' + esc(R.statutLabel(f.statut)) + '</span>' +
+      '<span class="badge badge--typologie">' + esc(R.typologieLabel(f.typologie)) + '</span>' +
+      (f.departement || f.region
+        ? '<span class="badge badge--geo">' +
+            esc(f.departement ? R.departementLabel(f.departement) : R.regionLabel(f.region)) +
+          '</span>'
+        : '');
+  }
+
+  function badgeEcheance(f) {
+    var cat = categorie(f.prochaineAction && f.prochaineAction.date);
+    if (cat === 'aucune') return '<span class="badge badge--aucune">Aucune action prévue</span>';
+    return '<span class="badge badge--' + cat + '">' + esc(LIBELLE_CATEGORIE[cat]) +
+      ' · ' + esc(formatDate(f.prochaineAction.date, 'court')) + '</span>';
+  }
+
+  /* ========================== Vue : tableau de bord ===================== */
+
+  function actionsParCategorie() {
+    var groupes = { retard: [], jour: [], semaine: [], plus_tard: [] };
+    Store.fiches().forEach(function (f) {
+      if (!f.prochaineAction || !f.prochaineAction.date) return;
+      var cat = categorie(f.prochaineAction.date);
+      groupes[cat].push({ fiche: f, action: f.prochaineAction });
+    });
+    Object.keys(groupes).forEach(function (k) {
+      groupes[k].sort(function (a, b) { return a.action.date.localeCompare(b.action.date); });
+    });
+    return groupes;
+  }
+
+  function carteAction(item, cat) {
+    var f = item.fiche, a = item.action;
+    return '<a class="action" href="#/fiche/' + esc(f.id) + '">' +
+      '<span class="action__haut">' +
+        '<span class="action__societe">' + esc(f.societe) + '</span>' +
+        '<span class="action__date">' + esc(formatDate(a.date, 'court')) +
+          (cat === 'retard' ? ' · ' + esc(echeanceRelative(a.date)) : '') +
+        '</span>' +
+      '</span>' +
+      '<span class="action__libelle">' +
+        esc(R.typeActionLabel(a.type)) + (a.libelle ? ' — ' + esc(a.libelle) : '') +
+      '</span>' +
+      '<span class="action__meta">' +
+        esc(R.statutLabel(f.statut)) + ' · ' + esc(R.typologieLabel(f.typologie)) +
+        (f.departement ? ' · ' + esc(f.departement) : '') +
+      '</span>' +
+    '</a>';
+  }
+
+  function colonne(cat, titre, items, messageVide) {
+    return '<section class="colonne colonne--' + cat + '">' +
+      '<header class="colonne__head">' +
+        '<h2 class="colonne__titre">' + esc(titre) + '</h2>' +
+        '<span class="colonne__compteur">' + items.length + '</span>' +
+      '</header>' +
+      '<div class="colonne__corps">' +
+        (items.length
+          ? items.map(function (i) { return carteAction(i, cat); }).join('')
+          : '<p class="vide">' + esc(messageVide) + '</p>') +
+      '</div>' +
+    '</section>';
+  }
+
+  function vueAccueil() {
+    var toutes = Store.fiches();
+    var groupes = actionsParCategorie();
+    var nbClients = toutes.filter(function (f) { return f.statut === 'client'; }).length;
+    var nbProspects = toutes.filter(function (f) { return f.statut === 'prospect'; }).length;
+    var sansAction = toutes.filter(function (f) {
+      return !f.prochaineAction || !f.prochaineAction.date;
+    }).length;
+
+    if (!toutes.length) {
+      vue.innerHTML = enteteAccueil() + etatVideGlobal();
+      return;
+    }
+
+    vue.innerHTML = enteteAccueil() +
+      '<div class="kpis">' +
+        kpi(nbClients, 'Clients', '') +
+        kpi(nbProspects, 'Prospects', '') +
+        kpi(groupes.retard.length, 'En retard', 'retard') +
+        kpi(groupes.jour.length, "Aujourd'hui", 'jour') +
+      '</div>' +
+      '<div class="colonnes">' +
+        colonne('retard', 'En retard', groupes.retard, 'Rien en retard, tout est à jour.') +
+        colonne('jour', "Aujourd'hui", groupes.jour, "Aucune action prévue aujourd'hui.") +
+        colonne('semaine', 'À venir cette semaine', groupes.semaine, 'Aucune action d’ici dimanche.') +
+      '</div>' +
+      '<p class="info-plus-tard">' +
+        (groupes.plus_tard.length
+          ? '<strong>' + groupes.plus_tard.length + '</strong> action(s) planifiée(s) au-delà de cette semaine.'
+          : 'Aucune action planifiée au-delà de cette semaine.') +
+        (sansAction
+          ? ' <span class="sans-action">' + sansAction +
+            ' fiche(s) sans prochaine action définie.</span>' +
+            ' <a href="#/repertoire">Voir le répertoire</a>'
+          : '') +
+      '</p>';
+  }
+
+  function enteteAccueil() {
+    return '<div class="page-titre">' +
+      '<div>' +
+        '<h1>Mes actions du jour</h1>' +
+        '<p class="sous-titre">' + esc(formatDate(aujourdhuiISO())) + '</p>' +
+      '</div>' +
+      '<button class="btn btn--primary" type="button" data-action="nouvelle-fiche">+ Nouvelle fiche</button>' +
+    '</div>';
+  }
+
+  function kpi(valeur, label, variante) {
+    return '<div class="kpi' + (variante ? ' kpi--' + variante : '') + '">' +
+      '<div class="kpi__valeur">' + valeur + '</div>' +
+      '<div class="kpi__label">' + esc(label) + '</div>' +
+    '</div>';
+  }
+
+  function etatVideGlobal() {
+    return '<div class="etat-vide">' +
+      '<h2>Aucune fiche pour le moment</h2>' +
+      '<p>Créez votre première fiche client ou prospect pour commencer à suivre ' +
+        'vos rendez-vous, relances et devis.</p>' +
+      '<div class="etat-vide__boutons">' +
+        '<button class="btn btn--primary" type="button" data-action="nouvelle-fiche">+ Créer une fiche</button>' +
+        '<button class="btn btn--outline" type="button" data-action="donnees-exemple">Charger des données d’exemple</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  /* ============================ Vue : répertoire ======================== */
+
+  function vueRepertoire() {
+    var liste = fichesFiltrees();
+    var total = Store.fiches().length;
+
+    vue.innerHTML = '<div class="page-titre">' +
+        '<div>' +
+          '<h1>Répertoire</h1>' +
+          '<p class="sous-titre">Clients et prospects du secteur Sud-Est</p>' +
+        '</div>' +
+        '<button class="btn btn--primary" type="button" data-action="nouvelle-fiche">+ Nouvelle fiche</button>' +
+      '</div>' +
+      blocFiltres(liste.length, total) +
+      (total === 0
+        ? etatVideGlobal()
+        : liste.length
+          ? '<div class="liste">' + liste.map(ligneFiche).join('') + '</div>'
+          : '<div class="etat-vide"><h2>Aucun résultat</h2>' +
+            '<p>Aucune fiche ne correspond aux filtres sélectionnés.</p>' +
+            '<div class="etat-vide__boutons">' +
+            '<button class="btn btn--outline" type="button" data-action="reinit-filtres">Réinitialiser les filtres</button>' +
+            '</div></div>');
+  }
+
+  function blocFiltres(nbAffiches, total) {
+    if (!total) return '';
+    return '<form class="filtres" id="form-filtres" autocomplete="off">' +
+      '<div class="champ filtres__recherche">' +
+        '<label class="champ__label" for="f-recherche">Recherche</label>' +
+        '<input type="search" id="f-recherche" name="recherche" placeholder="Société, interlocuteur, e-mail…" value="' + esc(filtres.recherche) + '">' +
+      '</div>' +
+      '<div class="champ">' +
+        '<label class="champ__label" for="f-statut">Statut</label>' +
+        '<select id="f-statut" name="statut">' + optionsReferentiel(R.STATUTS, filtres.statut, 'Tous') + '</select>' +
+      '</div>' +
+      '<div class="champ">' +
+        '<label class="champ__label" for="f-typologie">Typologie</label>' +
+        '<select id="f-typologie" name="typologie">' + optionsReferentiel(R.TYPOLOGIES, filtres.typologie, 'Toutes') + '</select>' +
+      '</div>' +
+      '<div class="champ">' +
+        '<label class="champ__label" for="f-region">Région</label>' +
+        '<select id="f-region" name="region">' + optionsReferentiel(R.REGIONS, filtres.region, 'Toutes') + '</select>' +
+      '</div>' +
+      '<div class="champ">' +
+        '<label class="champ__label" for="f-departement">Département</label>' +
+        '<select id="f-departement" name="departement">' +
+          optionsDepartements(filtres.region, filtres.departement, 'Tous') +
+        '</select>' +
+      '</div>' +
+      '<div class="filtres__pied">' +
+        '<span class="filtres__resultat">' + nbAffiches + ' fiche(s) sur ' + total + '</span>' +
+        (filtreActif()
+          ? '<button class="btn btn--ghost btn--sm" type="button" data-action="reinit-filtres">Réinitialiser</button>'
+          : '') +
+      '</div>' +
+    '</form>';
+  }
+
+  function ligneFiche(f) {
+    var interlocuteur = f.interlocuteur && f.interlocuteur.nom ? f.interlocuteur.nom : '—';
+    return '<a class="fiche-ligne fiche-ligne--' + esc(f.statut) + '" href="#/fiche/' + esc(f.id) + '">' +
+      '<span>' +
+        '<span class="fiche-ligne__nom">' + esc(f.societe) + '</span>' +
+        '<span class="fiche-ligne__meta">' + esc(interlocuteur) +
+          (f.interlocuteur && f.interlocuteur.telephone ? ' · ' + esc(f.interlocuteur.telephone) : '') +
+        '</span>' +
+        '<span class="fiche-ligne__badges">' + badgesFiche(f) + '</span>' +
+      '</span>' +
+      '<span class="fiche-ligne__droite">' + badgeEcheance(f) + '</span>' +
+    '</a>';
+  }
+
+  /* ============================ Vue : fiche ============================= */
+
+  function vueFiche(id) {
+    var f = Store.getFiche(id);
+    if (!f) {
+      vue.innerHTML = '<div class="etat-vide"><h2>Fiche introuvable</h2>' +
+        '<p>Cette fiche a peut-être été supprimée.</p>' +
+        '<div class="etat-vide__boutons"><a class="btn btn--primary" href="#/repertoire">Retour au répertoire</a></div></div>';
+      return;
+    }
+
+    var it = f.interlocuteur || {};
+    var historique = f.historique.slice().sort(function (a, b) {
+      if (a.date === b.date) return (b.createdAt || '').localeCompare(a.createdAt || '');
+      return b.date.localeCompare(a.date);
+    });
+
+    vue.innerHTML =
+      '<a class="retour" href="#/repertoire">&larr; Retour au répertoire</a>' +
+      '<section class="fiche-entete">' +
+        '<h1>' + esc(f.societe) + '</h1>' +
+        '<div class="fiche-entete__badges">' + badgesFiche(f) + '</div>' +
+        '<div class="fiche-entete__actions">' +
+          '<button class="btn btn--primary" type="button" data-action="ajouter-action" data-id="' + esc(f.id) + '">+ Ajouter une action</button>' +
+          '<button class="btn btn--outline" type="button" data-action="modifier-fiche" data-id="' + esc(f.id) + '">Modifier la fiche</button>' +
+          '<button class="btn btn--danger" type="button" data-action="supprimer-fiche" data-id="' + esc(f.id) + '">Supprimer</button>' +
+        '</div>' +
+      '</section>' +
+      '<div class="grille-detail">' +
+        '<div>' +
+          blocProchaineAction(f) +
+          blocHistorique(f, historique) +
+        '</div>' +
+        blocIdentite(f, it) +
+      '</div>';
+  }
+
+  function blocProchaineAction(f) {
+    var pa = f.prochaineAction;
+    var cat = categorie(pa && pa.date);
+    var corps;
+
+    if (!pa || !pa.date) {
+      corps = '<div class="prochaine prochaine--aucune">' +
+        '<div class="prochaine__date">Aucune action planifiée</div>' +
+        '<div class="prochaine__libelle">Définissez la prochaine échéance pour la voir apparaître sur le tableau de bord.</div>' +
+        '<div class="prochaine__boutons">' +
+          '<button class="btn btn--primary btn--sm" type="button" data-action="prochaine-action" data-id="' + esc(f.id) + '">Définir la prochaine action</button>' +
+        '</div>' +
+      '</div>';
+    } else {
+      corps = '<div class="prochaine prochaine--' + esc(cat) + '">' +
+        '<div class="prochaine__date">' + esc(formatDate(pa.date)) +
+          ' <span class="badge badge--' + esc(cat) + '">' + esc(echeanceRelative(pa.date)) + '</span>' +
+        '</div>' +
+        '<div class="prochaine__libelle"><strong>' + esc(R.typeActionLabel(pa.type)) + '</strong>' +
+          (pa.libelle ? ' — ' + esc(pa.libelle) : '') + '</div>' +
+        '<div class="prochaine__boutons">' +
+          '<button class="btn btn--primary btn--sm" type="button" data-action="clore-action" data-id="' + esc(f.id) + '">Marquer comme réalisée</button>' +
+          '<button class="btn btn--outline btn--sm" type="button" data-action="prochaine-action" data-id="' + esc(f.id) + '">Modifier</button>' +
+          '<button class="btn btn--ghost btn--sm" type="button" data-action="annuler-prochaine" data-id="' + esc(f.id) + '">Retirer</button>' +
+        '</div>' +
+      '</div>';
+    }
+
+    return '<section class="bloc" style="margin-bottom:1rem">' +
+      '<div class="bloc__head"><h2>Prochaine action</h2></div>' +
+      '<div class="bloc__corps">' + corps + '</div>' +
+    '</section>';
+  }
+
+  function blocHistorique(f, historique) {
+    return '<section class="bloc">' +
+      '<div class="bloc__head">' +
+        '<h2>Historique (' + historique.length + ')</h2>' +
+        '<button class="btn btn--outline btn--sm" type="button" data-action="ajouter-action" data-id="' + esc(f.id) + '">+ Action</button>' +
+      '</div>' +
+      '<div class="bloc__corps">' +
+        (historique.length
+          ? '<ul class="timeline">' + historique.map(function (a) {
+              return '<li class="timeline__item">' +
+                '<div class="timeline__haut">' +
+                  '<span class="timeline__date">' + esc(formatDate(a.date)) + '</span>' +
+                  '<span class="badge badge--typologie">' + esc(R.typeActionLabel(a.type)) + '</span>' +
+                  '<span class="timeline__outils">' +
+                    '<button class="lien-outil" type="button" data-action="modifier-action" data-id="' + esc(f.id) + '" data-action-id="' + esc(a.id) + '">Modifier</button>' +
+                    '<button class="lien-outil lien-outil--danger" type="button" data-action="supprimer-action" data-id="' + esc(f.id) + '" data-action-id="' + esc(a.id) + '">Supprimer</button>' +
+                  '</span>' +
+                '</div>' +
+                (a.commentaire ? '<div class="timeline__commentaire">' + esc(a.commentaire) + '</div>' : '') +
+              '</li>';
+            }).join('') + '</ul>'
+          : '<p class="vide">Aucune action enregistrée pour l’instant.</p>') +
+      '</div>' +
+    '</section>';
+  }
+
+  function blocIdentite(f, it) {
+    function ligne(dt, dd) {
+      return dd ? '<dt>' + esc(dt) + '</dt><dd>' + dd + '</dd>' : '';
+    }
+    var tel = it.telephone
+      ? '<a href="tel:' + esc(it.telephone.replace(/\s+/g, '')) + '">' + esc(it.telephone) + '</a>' : '';
+    var mail = it.email ? '<a href="mailto:' + esc(it.email) + '">' + esc(it.email) + '</a>' : '';
+
+    return '<section class="bloc">' +
+      '<div class="bloc__head"><h2>Informations</h2></div>' +
+      '<div class="bloc__corps">' +
+        '<dl class="def">' +
+          ligne('Statut', esc(R.statutLabel(f.statut))) +
+          ligne('Typologie', esc(R.typologieLabel(f.typologie))) +
+          ligne('Région', esc(R.regionLabel(f.region))) +
+          ligne('Département', esc(R.departementLabel(f.departement))) +
+          ligne('Adresse', f.adresse ? esc(f.adresse) : '') +
+        '</dl>' +
+        '<h3 style="margin:1rem 0 .5rem;font-size:.8rem;text-transform:uppercase;letter-spacing:.5px;color:var(--gris-600)">Interlocuteur</h3>' +
+        (it.nom || tel || mail || it.fonction
+          ? '<dl class="def">' +
+              ligne('Nom', esc(it.nom)) +
+              ligne('Fonction', esc(it.fonction)) +
+              ligne('Téléphone', tel) +
+              ligne('E-mail', mail) +
+            '</dl>'
+          : '<p class="vide" style="padding:.4rem 0;text-align:left">Aucun interlocuteur renseigné.</p>') +
+        (f.notes
+          ? '<h3 style="margin:1rem 0 .5rem;font-size:.8rem;text-transform:uppercase;letter-spacing:.5px;color:var(--gris-600)">Notes</h3>' +
+            '<p style="white-space:pre-wrap;font-size:.9rem">' + esc(f.notes) + '</p>'
+          : '') +
+      '</div>' +
+    '</section>';
+  }
+
+  /* ============================== Modales =============================== */
+
+  function ouvrirModal(titre, html) {
+    modalTitre.textContent = titre;
+    modalBody.innerHTML = html;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    var premier = modalBody.querySelector('input, select, textarea, button');
+    if (premier) premier.focus();
+  }
+
+  function fermerModal() {
+    modal.hidden = true;
+    modalBody.innerHTML = '';
+    document.body.style.overflow = '';
+  }
+
+  function champTexte(id, label, valeur, opts) {
+    opts = opts || {};
+    return '<div class="champ' + (opts.large ? ' champ--large' : '') + '">' +
+      '<label class="champ__label" for="' + id + '">' + esc(label) + '</label>' +
+      '<input type="' + (opts.type || 'text') + '" id="' + id + '" name="' + id + '" ' +
+        'value="' + esc(valeur || '') + '"' +
+        (opts.required ? ' required' : '') +
+        (opts.placeholder ? ' placeholder="' + esc(opts.placeholder) + '"' : '') +
+        (opts.max ? ' maxlength="' + opts.max + '"' : '') + '>' +
+    '</div>';
+  }
+
+  function champSelect(id, label, optionsHtml, large) {
+    return '<div class="champ' + (large ? ' champ--large' : '') + '">' +
+      '<label class="champ__label" for="' + id + '">' + esc(label) + '</label>' +
+      '<select id="' + id + '" name="' + id + '">' + optionsHtml + '</select>' +
+    '</div>';
+  }
+
+  function champZone(id, label, valeur, placeholder) {
+    return '<div class="champ champ--large">' +
+      '<label class="champ__label" for="' + id + '">' + esc(label) + '</label>' +
+      '<textarea id="' + id + '" name="' + id + '" placeholder="' + esc(placeholder || '') + '">' +
+        esc(valeur || '') + '</textarea>' +
+    '</div>';
+  }
+
+  function piedFormulaire(libelleValider) {
+    return '<div class="formulaire__erreur" data-erreur></div>' +
+      '<div class="formulaire__pied">' +
+        '<button class="btn btn--outline" type="button" data-close-modal>Annuler</button>' +
+        '<button class="btn btn--primary" type="submit">' + esc(libelleValider) + '</button>' +
+      '</div>';
+  }
+
+  /* ---------------------------- Formulaire fiche ------------------------ */
+
+  function modalFiche(id) {
+    var f = id ? Store.getFiche(id) : null;
+    var it = (f && f.interlocuteur) || {};
+
+    ouvrirModal(f ? 'Modifier la fiche' : 'Nouvelle fiche',
+      '<form class="formulaire" id="form-fiche" data-fiche-id="' + esc(id || '') + '" novalidate>' +
+        '<div class="formulaire__section">Société</div>' +
+        champTexte('societe', 'Nom de la société *', f ? f.societe : '', { large: true, required: true, placeholder: 'Ex. SDIS 13' }) +
+        champSelect('statut', 'Statut', optionsReferentiel(R.STATUTS, f ? f.statut : 'prospect')) +
+        champSelect('typologie', 'Typologie', optionsReferentiel(R.TYPOLOGIES, f ? f.typologie : 'securite_privee')) +
+        champSelect('region', 'Région', optionsReferentiel(R.REGIONS, f ? f.region : '', '— Choisir —')) +
+        champSelect('departement', 'Département', optionsDepartements(f ? f.region : '', f ? f.departement : '', '— Choisir —')) +
+        champZone('adresse', 'Adresse', f ? f.adresse : '', 'Adresse postale (facultatif)') +
+        '<div class="formulaire__section">Interlocuteur</div>' +
+        champTexte('interlocuteurNom', 'Nom', it.nom) +
+        champTexte('interlocuteurFonction', 'Fonction', it.fonction) +
+        champTexte('interlocuteurTelephone', 'Téléphone', it.telephone, { type: 'tel' }) +
+        champTexte('interlocuteurEmail', 'E-mail', it.email, { type: 'email' }) +
+        '<div class="formulaire__section">Notes</div>' +
+        champZone('notes', 'Notes internes', f ? f.notes : '', 'Contexte, matériel en place, concurrence…') +
+        piedFormulaire(f ? 'Enregistrer' : 'Créer la fiche') +
+      '</form>');
+
+    var selRegion = document.getElementById('region');
+    var selDep = document.getElementById('departement');
+    selRegion.addEventListener('change', function () {
+      selDep.innerHTML = optionsDepartements(selRegion.value, '', '— Choisir —');
+    });
+
+    document.getElementById('form-fiche').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var data = donneesFormulaire(this);
+      var erreur = this.querySelector('[data-erreur]');
+      if (!data.societe.trim()) {
+        erreur.textContent = 'Le nom de la société est obligatoire.';
+        return;
+      }
+      if (id) {
+        Store.updateFiche(id, data);
+        toast('Fiche mise à jour.');
+      } else {
+        var nouvelle = Store.addFiche(data);
+        toast('Fiche créée.');
+        global.location.hash = '#/fiche/' + nouvelle.id;
+      }
+      fermerModal();
+    });
+  }
+
+  /* -------------------------- Formulaire action ------------------------- */
+
+  function modalAction(ficheId, actionId) {
+    var fiche = Store.getFiche(ficheId);
+    if (!fiche) return;
+    var action = null;
+    if (actionId) {
+      fiche.historique.forEach(function (a) { if (a.id === actionId) action = a; });
+    }
+
+    ouvrirModal(action ? 'Modifier l’action' : 'Ajouter une action à l’historique',
+      '<form class="formulaire" id="form-action" novalidate>' +
+        champTexte('date', 'Date *', action ? action.date : aujourdhuiISO(), { type: 'date', required: true }) +
+        champSelect('type', 'Type d’action', optionsReferentiel(R.TYPES_ACTION, action ? action.type : 'appel')) +
+        champZone('commentaire', 'Compte rendu', action ? action.commentaire : '', 'Ce qui a été dit, décidé, envoyé…') +
+        piedFormulaire(action ? 'Enregistrer' : 'Ajouter à l’historique') +
+      '</form>');
+
+    document.getElementById('form-action').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var data = donneesFormulaire(this);
+      var erreur = this.querySelector('[data-erreur]');
+      if (!data.date) { erreur.textContent = 'La date est obligatoire.'; return; }
+      if (actionId) {
+        Store.updateAction(ficheId, actionId, data);
+        toast('Action mise à jour.');
+      } else {
+        Store.addAction(ficheId, data);
+        toast('Action ajoutée à l’historique.');
+      }
+      fermerModal();
+    });
+  }
+
+  /* --------------------- Formulaire prochaine action -------------------- */
+
+  function modalProchaineAction(ficheId) {
+    var fiche = Store.getFiche(ficheId);
+    if (!fiche) return;
+    var pa = fiche.prochaineAction || {};
+
+    ouvrirModal('Prochaine action',
+      '<form class="formulaire" id="form-prochaine" novalidate>' +
+        champTexte('date', 'Date d’échéance *', pa.date || '', { type: 'date', required: true }) +
+        champSelect('type', 'Type d’action', optionsReferentiel(R.TYPES_ACTION, pa.type || 'relance')) +
+        champZone('libelle', 'Intitulé', pa.libelle || '', 'Ex. Relancer sur le devis DEV-2026-014') +
+        piedFormulaire('Planifier') +
+      '</form>');
+
+    document.getElementById('form-prochaine').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var data = donneesFormulaire(this);
+      var erreur = this.querySelector('[data-erreur]');
+      if (!data.date) { erreur.textContent = 'La date d’échéance est obligatoire.'; return; }
+      Store.setProchaineAction(ficheId, data);
+      toast('Prochaine action planifiée.');
+      fermerModal();
+    });
+  }
+
+  /* --------------------------- Clôture d'action ------------------------- */
+
+  function modalClore(ficheId) {
+    var fiche = Store.getFiche(ficheId);
+    if (!fiche || !fiche.prochaineAction) return;
+    var pa = fiche.prochaineAction;
+
+    ouvrirModal('Action réalisée',
+      '<form class="formulaire" id="form-clore" novalidate>' +
+        '<p class="champ--large" style="grid-column:1/-1;color:var(--gris-600);margin:0">' +
+          'L’action <strong>' + esc(R.typeActionLabel(pa.type)) + '</strong> du ' +
+          esc(formatDate(pa.date)) + ' va être basculée dans l’historique.' +
+        '</p>' +
+        champZone('commentaire', 'Compte rendu', pa.libelle || '', 'Résultat de l’échange…') +
+        '<div class="formulaire__section">Enchaîner</div>' +
+        champTexte('suivanteDate', 'Prochaine échéance', '', { type: 'date' }) +
+        champSelect('suivanteType', 'Type d’action', optionsReferentiel(R.TYPES_ACTION, 'relance')) +
+        champZone('suivanteLibelle', 'Intitulé de la prochaine action', '', 'Laisser vide si aucune suite prévue') +
+        piedFormulaire('Valider') +
+      '</form>');
+
+    document.getElementById('form-clore').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var data = donneesFormulaire(this);
+      Store.cloreProchaineAction(ficheId, data.commentaire);
+      if (data.suivanteDate) {
+        Store.setProchaineAction(ficheId, {
+          date: data.suivanteDate,
+          type: data.suivanteType,
+          libelle: data.suivanteLibelle
+        });
+        toast('Action archivée et suite planifiée.');
+      } else {
+        toast('Action basculée dans l’historique.');
+      }
+      fermerModal();
+    });
+  }
+
+  /* ---------------------------- Confirmations --------------------------- */
+
+  function modalConfirmation(titre, message, libelle, onConfirm) {
+    ouvrirModal(titre,
+      '<div class="confirmation">' +
+        '<p>' + message + '</p>' +
+        '<div class="confirmation__boutons">' +
+          '<button class="btn btn--outline" type="button" data-close-modal>Annuler</button>' +
+          '<button class="btn btn--danger" type="button" id="btn-confirmer">' + esc(libelle) + '</button>' +
+        '</div>' +
+      '</div>');
+    document.getElementById('btn-confirmer').addEventListener('click', function () {
+      onConfirm();
+      fermerModal();
+    });
+  }
+
+  function donneesFormulaire(form) {
+    var data = {};
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (el.name) data[el.name] = el.value;
+    });
+    return data;
+  }
+
+  /* ============================== Routage ============================== */
+
+  function route() {
+    var hash = global.location.hash || '#/accueil';
+    var parts = hash.replace(/^#\/?/, '').split('/');
+    var page = parts[0] || 'accueil';
+
+    if (page === 'fiche' && parts[1]) {
+      vueFiche(parts[1]);
+    } else if (page === 'repertoire') {
+      vueRepertoire();
+      brancherFiltres();
+    } else {
+      page = 'accueil';
+      vueAccueil();
+    }
+
+    var navCourante = (page === 'fiche') ? 'repertoire' : page;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (el) {
+      el.classList.toggle('is-active', el.getAttribute('data-nav') === navCourante);
+    });
+    if (!focusApres) global.scrollTo(0, 0);
+  }
+
+  var focusApres = null;
+
+  function brancherFiltres() {
+    var form = document.getElementById('form-filtres');
+    if (!form) return;
+
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+
+    form.addEventListener('change', function (e) {
+      var name = e.target.name;
+      if (!name || !(name in filtres)) return;
+      filtres[name] = e.target.value;
+      if (name === 'region') filtres.departement = '';
+      route();
+    });
+
+    var recherche = document.getElementById('f-recherche');
+    recherche.addEventListener('input', function () {
+      filtres.recherche = recherche.value;
+      focusApres = 'f-recherche';
+      route();
+      var champ = document.getElementById('f-recherche');
+      if (champ) {
+        champ.focus();
+        try { champ.setSelectionRange(champ.value.length, champ.value.length); } catch (err) {}
+      }
+      focusApres = null;
+    });
+
+    if (focusApres) {
+      var cible = document.getElementById(focusApres);
+      if (cible) cible.focus();
+    }
+  }
+
+  /* ========================= Événements globaux ======================== */
+
+  document.addEventListener('click', function (e) {
+    var fermeture = e.target.closest('[data-close-modal]');
+    if (fermeture) { fermerModal(); return; }
+
+    var bouton = e.target.closest('[data-action]');
+    if (!bouton) return;
+
+    var action = bouton.getAttribute('data-action');
+    var id = bouton.getAttribute('data-id');
+    var actionId = bouton.getAttribute('data-action-id');
+
+    switch (action) {
+      case 'nouvelle-fiche':
+        modalFiche(null);
+        break;
+      case 'modifier-fiche':
+        modalFiche(id);
+        break;
+      case 'supprimer-fiche':
+        var fiche = Store.getFiche(id);
+        if (!fiche) return;
+        modalConfirmation(
+          'Supprimer la fiche',
+          'La fiche <strong>' + esc(fiche.societe) + '</strong> et son historique ' +
+            '(' + fiche.historique.length + ' action(s)) seront définitivement supprimés.',
+          'Supprimer',
+          function () {
+            Store.deleteFiche(id);
+            toast('Fiche supprimée.');
+            global.location.hash = '#/repertoire';
+          }
+        );
+        break;
+      case 'ajouter-action':
+        modalAction(id, null);
+        break;
+      case 'modifier-action':
+        modalAction(id, actionId);
+        break;
+      case 'supprimer-action':
+        modalConfirmation(
+          'Supprimer l’action',
+          'Cette action sera retirée de l’historique.',
+          'Supprimer',
+          function () {
+            Store.deleteAction(id, actionId);
+            toast('Action supprimée.');
+          }
+        );
+        break;
+      case 'prochaine-action':
+        modalProchaineAction(id);
+        break;
+      case 'clore-action':
+        modalClore(id);
+        break;
+      case 'annuler-prochaine':
+        Store.setProchaineAction(id, null);
+        toast('Prochaine action retirée.');
+        break;
+      case 'reinit-filtres':
+        filtres = { statut: '', typologie: '', region: '', departement: '', recherche: '' };
+        route();
+        break;
+      case 'donnees-exemple':
+        modalConfirmation(
+          'Charger des données d’exemple',
+          'Six fiches de démonstration seront ajoutées pour découvrir l’application. ' +
+            'Vous pourrez les supprimer ensuite.',
+          'Charger',
+          function () {
+            chargerExemples();
+            toast('Données d’exemple chargées.');
+          }
+        );
+        break;
+      case 'exporter':
+        exporterSauvegarde();
+        break;
+      case 'importer':
+        document.getElementById('import-file').click();
+        break;
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !modal.hidden) fermerModal();
+  });
+
+  document.getElementById('import-file').addEventListener('change', function (e) {
+    var fichier = e.target.files && e.target.files[0];
+    if (!fichier) return;
+    var lecteur = new FileReader();
+    lecteur.onload = function () {
+      try {
+        var texte = String(lecteur.result);
+        var apercu = JSON.parse(texte);
+        var nb = apercu && Array.isArray(apercu.fiches) ? apercu.fiches.length : 0;
+        modalConfirmation(
+          'Importer une sauvegarde',
+          'Les <strong>' + nb + '</strong> fiche(s) du fichier remplaceront ' +
+            'les données actuellement enregistrées sur cet appareil.',
+          'Remplacer',
+          function () {
+            try {
+              Store.importJSON(texte);
+              toast('Sauvegarde importée.');
+              global.location.hash = '#/accueil';
+            } catch (err) {
+              global.alert('Import impossible : ' + err.message);
+            }
+          }
+        );
+      } catch (err) {
+        global.alert('Fichier illisible : ce n’est pas une sauvegarde valide.');
+      }
+    };
+    lecteur.readAsText(fichier);
+    e.target.value = '';
+  });
+
+  function exporterSauvegarde() {
+    var nom = 'alto-risk-crm-' + aujourdhuiISO() + '.json';
+    var contenu = Store.exportJSON();
+
+    /* Sur la page publiée en ligne, l'enregistrement d'un fichier passe
+       obligatoirement par le visualiseur ; en local, le téléchargement
+       direct du navigateur fait l'affaire. */
+    if (global.claude && typeof global.claude.use === 'function') {
+      global.claude.use('downloads').then(function (downloads) {
+        if (!downloads) { telechargementDirect(nom, contenu); return; }
+        return downloads.save({ filename: nom, data: contenu }).then(
+          function () { toast('Sauvegarde enregistrée.'); },
+          function (err) {
+            if (err && err.code === 'declined') return;
+            toast('Enregistrement refusé par le navigateur.');
+          }
+        );
+      }, function () { telechargementDirect(nom, contenu); });
+      return;
+    }
+
+    telechargementDirect(nom, contenu);
+  }
+
+  function telechargementDirect(nom, contenu) {
+    var blob = new Blob([contenu], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = nom;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    global.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    toast('Sauvegarde exportée.');
+  }
+
+  /* ========================== Données d'exemple ======================== */
+
+  function decalage(jours) {
+    var d = new Date();
+    d.setDate(d.getDate() + jours);
+    return isoDepuisDate(d);
+  }
+
+  function chargerExemples() {
+    var exemples = [
+      {
+        societe: 'SDIS 13 — Bouches-du-Rhône', statut: 'client', typologie: 'sdis',
+        region: 'paca', departement: '13',
+        interlocuteurNom: 'Capitaine Laurent Vidal', interlocuteurFonction: 'Chef du groupement matériel',
+        interlocuteurTelephone: '04 91 00 12 34', interlocuteurEmail: 'l.vidal@sdis13.fr',
+        notes: 'Marché cadre en cours. Renouvellement du parc EPI prévu au T4.',
+        historique: [
+          { date: decalage(-45), type: 'rdv', commentaire: 'Présentation de la nouvelle gamme au centre de Marseille.' },
+          { date: decalage(-20), type: 'devis', commentaire: 'Devis DEV-2026-014 envoyé (72 équipements).' }
+        ],
+        prochaineAction: { date: decalage(-3), type: 'relance', libelle: 'Relancer sur le devis DEV-2026-014' }
+      },
+      {
+        societe: 'Sécuritas Sud Provence', statut: 'client', typologie: 'securite_privee',
+        region: 'paca', departement: '06',
+        interlocuteurNom: 'Nadia Belkacem', interlocuteurFonction: 'Responsable exploitation',
+        interlocuteurTelephone: '04 93 22 45 10', interlocuteurEmail: 'n.belkacem@exemple.fr',
+        notes: 'Commandes récurrentes trimestrielles.',
+        historique: [
+          { date: decalage(-60), type: 'commande', commentaire: 'Commande trimestrielle validée.' },
+          { date: decalage(-10), type: 'appel', commentaire: 'Point sur les délais de livraison, RAS.' }
+        ],
+        prochaineAction: { date: decalage(0), type: 'appel', libelle: 'Point commande T3' }
+      },
+      {
+        societe: 'CHU de Nice', statut: 'prospect', typologie: 'administration_chu',
+        region: 'paca', departement: '06',
+        interlocuteurNom: 'Dr. Hélène Roux', interlocuteurFonction: 'Direction des achats',
+        interlocuteurTelephone: '04 92 03 77 77', interlocuteurEmail: 'achats@exemple-chu.fr',
+        notes: 'Appel d’offres attendu au printemps. Dossier de référencement à constituer.',
+        historique: [
+          { date: decalage(-15), type: 'email', commentaire: 'Envoi de la documentation technique et des certifications.' }
+        ],
+        prochaineAction: { date: decalage(0), type: 'rdv', libelle: 'Visite de présentation — 14h' }
+      },
+      {
+        societe: 'Alpes Distribution Pro', statut: 'client', typologie: 'revendeur',
+        region: 'ara', departement: '38',
+        interlocuteurNom: 'Marc Fournier', interlocuteurFonction: 'Gérant',
+        interlocuteurTelephone: '04 76 55 21 08', interlocuteurEmail: 'contact@exemple-adp.fr',
+        notes: 'Revendeur historique, remise 22 %.',
+        historique: [
+          { date: decalage(-90), type: 'visite', commentaire: 'Formation produits de l’équipe commerciale.' },
+          { date: decalage(-30), type: 'commande', commentaire: 'Réassort catalogue printemps.' }
+        ],
+        prochaineAction: { date: decalage(2), type: 'rdv', libelle: 'Revue de gamme semestrielle' }
+      },
+      {
+        societe: 'Gard Protection Services', statut: 'prospect', typologie: 'securite_privee',
+        region: 'occitanie', departement: '30',
+        interlocuteurNom: 'Julien Mercier', interlocuteurFonction: 'Directeur',
+        interlocuteurTelephone: '04 66 10 98 45', interlocuteurEmail: 'j.mercier@exemple.fr',
+        notes: 'Contact obtenu sur le salon Preventica.',
+        historique: [
+          { date: decalage(-7), type: 'appel', commentaire: 'Premier échange — besoin identifié sur les gilets pare-lames.' }
+        ],
+        prochaineAction: { date: decalage(4), type: 'devis', libelle: 'Envoyer une proposition chiffrée' }
+      },
+      {
+        societe: 'Mairie d’Aix-en-Provence', statut: 'prospect', typologie: 'administration_chu',
+        region: 'paca', departement: '13',
+        interlocuteurNom: 'Sophie Garnier', interlocuteurFonction: 'Service police municipale',
+        interlocuteurTelephone: '04 42 91 90 00', interlocuteurEmail: 's.garnier@exemple-mairie.fr',
+        notes: 'Budget à confirmer sur l’exercice suivant.',
+        historique: [
+          { date: decalage(-120), type: 'rdv', commentaire: 'Rendez-vous de découverte en mairie.' }
+        ],
+        prochaineAction: { date: decalage(21), type: 'relance', libelle: 'Reprendre contact après vote du budget' }
+      }
+    ];
+
+    exemples.forEach(function (ex) {
+      var fiche = Store.addFiche(ex);
+      ex.historique.forEach(function (a) { Store.addAction(fiche.id, a); });
+      Store.setProchaineAction(fiche.id, ex.prochaineAction);
+    });
+  }
+
+  /* ============================ Démarrage ============================== */
+
+  Store.onChange(route);
+  global.addEventListener('hashchange', route);
+
+  if (!Store.persistanceDisponible()) {
+    var bandeau = document.createElement('p');
+    bandeau.className = 'bandeau-alerte';
+    bandeau.innerHTML = '<strong>Sauvegarde indisponible sur cette page.</strong> ' +
+      'Ce navigateur n’autorise pas l’enregistrement local ici : les fiches saisies ' +
+      'seront perdues à la fermeture. Pour un usage réel, utilisez le fichier ' +
+      '« Suivi-Commercial-Alto-Risk.html » téléchargé sur votre ordinateur.';
+    document.body.insertBefore(bandeau, document.body.firstChild);
+  }
+
+  if (!global.location.hash) global.location.hash = '#/accueil';
+  route();
+})(window);
+
+</script>
+</body>
+</html>
